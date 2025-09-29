@@ -1,0 +1,127 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-panel,
+.form-panel,
+.user-list-panel {
+    margin-bottom: 20px;
+}
+
+.welcome-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.welcome-section h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #7f8c8d;
+    font-size: 16px;
+}
+
+.stats {
+    margin: 20px 0;
+}
+
+.stat-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #27ae60;
+}
+
+.actions {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.form-grid {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.form-grid td {
+    padding: 10px;
+    vertical-align: top;
+}
+
+.form-label {
+    font-weight: bold;
+    color: #34495e;
+}
+
+.form-input {
+    width: 300px;
+}
+
+.form-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-actions .ui-button {
+    margin: 0 10px;
+}
+
+/* PrimeFaces component styling */
+.ui-panel .ui-panel-titlebar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.ui-datatable .ui-datatable-header {
+    background: #34495e;
+    color: white;
+    border: none;
+}
+
+.ui-datatable .ui-datatable-footer {
+    background: #ecf0f1;
+    text-align: center;
+}
+
+.ui-button.ui-button-success {
+    background: #27ae60;
+    border-color: #27ae60;
+}
+
+.ui-button.ui-button-danger {
+    background: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.ui-button.ui-button-secondary {
+    background: #95a5a6;
+    border-color: #95a5a6;
+}
+
+.ui-growl {
+    z-index: 9999;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .form-input {
+        width: 100%;
+    }
+
+    .form-grid {
+        width: 100%;
+    }
+}

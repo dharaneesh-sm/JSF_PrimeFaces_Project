@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>User Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="style.css"/>
+
+    <!-- Load PrimeFaces theme -->
+    <h:outputStylesheet library="primefaces" name="#{themeBean.theme}/theme.css" />
+</h:head>
+
+<h:body>
+    <div class="container">
+        <h:form id="mainForm">
+
+            <!-- Theme -->
+<!--            <p:selectOneMenu value="#{themeBean.theme}" style="width:150px">-->
+<!--                <f:selectItem itemLabel="Saga" itemValue="saga" />-->
+<!--                <f:selectItem itemLabel="Vela" itemValue="vela" />-->
+<!--                <f:selectItem itemLabel="Arya" itemValue="arya" />-->
+<!--            </p:selectOneMenu>-->
+<!--            <p:commandButton value="Apply Theme" update="@all"/>-->
+
+            <p:panel header="User Management System" styleClass="main-panel">
+
+                <p:growl id="messages" showDetail="true"/>
+
+                <div class="welcome-section">
+                    <h3>Welcome to User Management System</h3>
+                    <p>This application demonstrates JSF and Primefaces</p>
+
+                    <div class="stats">
+                        <p:panel header="Statistics" toggleable="true">
+                            <h:outputText value="Total Users: #{userBean.userCount}" styleClass="stat-text"/>
+                        </p:panel>
+                    </div>
+                </div>
+
+                <div class="actions">
+<!--                    <p:commandButton value="Add New User"-->
+<!--                                     action="#{userBean.navigateToUserForm()}"-->
+<!--                                     styleClass="ui-button-warning"-->
+<!--                                     icon="pi pi-plus"/>-->
+                    <p:button value="Add New User" outcome="userForm?faces-redirect=true"
+                              styleClass="ui-button-warning" icon="pi pi-plus"/>
+
+                </div>
+
+                <p:panel header="User List" styleClass="user-list-panel" toggleable="true">
+                    <p:dataTable value="#{userBean.users}" var="user"
+                                 selection="#{userBean.selectedUser}"
+                                 selectionMode="single"
+                                 rowKey="#{user.email}"
+                                 paginator="true" rows="5"
+                                 emptyMessage="No users found.">
+
+                        <p:ajax event="rowSelect" update="deleteButton" />
+
+                        <p:column headerText="Name" sortBy="#{user.name}">
+                            <h:outputText value="#{user.name}"/>
+                        </p:column>
+
+                        <p:column headerText="Email" sortBy="#{user.email}">
+                            <h:outputText value="#{user.email}"/>
+                        </p:column>
+
+                        <p:column headerText="Age" sortBy="#{user.age}">
+                            <h:outputText value="#{user.age}"/>
+                        </p:column>
+
+                        <p:column headerText="City" sortBy="#{user.city}">
+                            <h:outputText value="#{user.city}"/>
+                        </p:column>
+
+                        <f:facet name="footer">
+                            <p:commandButton id="deleteButton"
+                                             value="Delete Selected"
+                                             icon="pi pi-trash"
+                                             title="Delete"
+                                             onclick="PF('deleteDialog').show(); return false;"
+                                             styleClass="ui-button-danger"
+                                             update="mainForm"
+                                             disabled="#{userBean.selectedUser == null}" />
+
+                            <p:confirmDialog id="confirmDialog"
+                                             header="Confirmation"
+                                             message="Are you sure you want to delete this user?"
+                                             icon="pi pi-exclamation-triangle"
+                                             severity="warn"
+                                             widgetVar="deleteDialog">
+
+                                <!-- Delete button inside dialog -->
+                                <p:commandButton value="Yes"
+                                                 action="#{userBean.deleteUser()}"
+                                                 oncomplete="PF('deleteDialog').hide()"
+                                                 update="mainForm" />
+
+                                <!-- Cancel button -->
+                                <p:commandButton value="No"
+                                                 onclick="PF('deleteDialog').hide()"
+                                                 type="button" />
+                            </p:confirmDialog>
+                        </f:facet>
+
+                    </p:dataTable>
+                </p:panel>
+
+            </p:panel>
+        </h:form>
+    </div>
+</h:body>
+</html>

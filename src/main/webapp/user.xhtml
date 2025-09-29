@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+<h:head>
+    <title>User Management CRUD</title>
+</h:head>
+<h:body>
+    <h:form id="userForm">
+        <p:messages id="msgs" showDetail="true" autoUpdate="true" />
+        <p:panel header="Add User">
+            <p:inputText value="#{userBean.name}" placeholder="Name" />
+            <p:inputText value="#{userBean.email}" placeholder="Email">
+            <f:validateRegex pattern="^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,6}$"
+                             message="Please enter a valid email"/>
+            </p:inputText>
+            <p:message for="email" display="icon" />
+            <p:commandButton value="Add" action="#{userBean.addUser}" update="userTable msgs" process="@form"/>
+        </p:panel>
+
+        <p:dataTable id="userTable" value="#{userBean.users}" var="u" editable="true" editMode="row" style="margin-top:20px">
+            <p:column headerText="Name">
+                <p:cellEditor>
+                    <f:facet name="output"><h:outputText value="#{u.name}" /></f:facet>
+                    <f:facet name="input"><p:inputText value="#{u.name}" /></f:facet>
+                </p:cellEditor>
+            </p:column>
+
+            <p:column headerText="Email">
+                <p:cellEditor>
+                    <f:facet name="output"><h:outputText value="#{u.email}" /></f:facet>
+                    <f:facet name="input"><p:inputText value="#{u.email}" /></f:facet>
+                </p:cellEditor>
+            </p:column>
+
+            <p:column headerText="Actions">
+                <p:rowEditor />
+                <p:commandButton value="Delete" action="#{userBean.deleteUser(u)}" update="userTable" style="margin-left:5px"/>
+            </p:column>
+        </p:dataTable>
+    </h:form>
+</h:body>
+</html>
+
